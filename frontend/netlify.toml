@@ -7,20 +7,8 @@
   CI = "false"
   NODE_VERSION = "20"
 
-# Proxy /sitemap.xml and /robots.txt to the backend so each custom domain
-# gets its own dynamic sitemap (resolved server-side from the Host header).
-# IMPORTANT: these MUST come before the SPA fallback below.
-[[redirects]]
-  from   = "/sitemap.xml"
-  to     = "https://b2bhub-crymson-sky-3-production.up.railway.app/api/public/sitemap.xml"
-  status = 200
-  force  = true
-
-[[redirects]]
-  from   = "/robots.txt"
-  to     = "https://b2bhub-crymson-sky-3-production.up.railway.app/api/public/robots.txt"
-  status = 200
-  force  = true
+# /sitemap.xml and /robots.txt are served per domain by the edge function
+# netlify/edge-functions/seo-files.ts (it sees the real visitor host).
 
 # Force www → non-www across every attached custom domain.
 # Netlify's `*` wildcard greedily captures the rest of the URL (hostname + path),
